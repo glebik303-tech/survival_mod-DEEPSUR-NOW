@@ -12,7 +12,7 @@ import net.minecraft.client.render.entity.BipedEntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.SpiderEntityRenderer;
 import net.minecraft.client.render.entity.model.EntityModelLayers;
-import net.minecraft.client.render.entity.model.ZombieEntityModel;
+import net.minecraft.client.render.entity.model.BipedEntityModel;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.util.Identifier;
@@ -26,12 +26,12 @@ public class DeepForgeClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.CAVE_CRAWLER, CrawlerRenderer::new);
     }
 
-    static class BipedRenderer<T extends HostileEntity> extends BipedEntityRenderer<T, ZombieEntityModel<T>> {
+    static class BipedRenderer<T extends HostileEntity> extends BipedEntityRenderer<T, BipedEntityModel<T>> {
         private final Identifier texture;
         private final float scale;
 
         BipedRenderer(EntityRendererFactory.Context ctx, String name, float scale, float shadow) {
-            super(ctx, new ZombieEntityModel<>(ctx.getPart(EntityModelLayers.ZOMBIE)), shadow);
+            super(ctx, new BipedEntityModel<>(ctx.getPart(EntityModelLayers.ZOMBIE)), shadow);
             this.texture = new Identifier(DeepForge.MOD_ID, "textures/entity/" + name + ".png");
             this.scale = scale;
         }
